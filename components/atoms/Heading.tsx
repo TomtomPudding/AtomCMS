@@ -1,0 +1,24 @@
+interface HeadingProps {
+  level?: 1 | 2 | 3 | 4 | 5 | 6
+  children: React.ReactNode
+  className?: string
+}
+
+export default function Heading({ level = 1, children, className = '' }: HeadingProps) {
+  const Tag = `h${level}` as keyof JSX.IntrinsicElements
+  
+  const sizeStyles = {
+    1: 'text-4xl font-bold',
+    2: 'text-3xl font-bold',
+    3: 'text-2xl font-semibold',
+    4: 'text-xl font-semibold',
+    5: 'text-lg font-medium',
+    6: 'text-base font-medium'
+  }
+
+  return (
+    <Tag className={`text-gray-900 ${sizeStyles[level]} ${className}`}>
+      {children}
+    </Tag>
+  )
+}
