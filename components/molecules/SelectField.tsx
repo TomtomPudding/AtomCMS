@@ -15,7 +15,6 @@ interface SelectFieldProps {
   onChange: (value: string) => void
   options: SelectOption[]
   required?: boolean
-  placeholder?: string
   error?: boolean
   errorMessage?: string
 }
@@ -27,7 +26,6 @@ export default function SelectField({
   onChange,
   options,
   required = false,
-  placeholder = '選択してください',
   error = false,
   errorMessage
 }: SelectFieldProps) {
@@ -43,7 +41,7 @@ export default function SelectField({
         required={required}
         error={error}
       >
-        <option value="">{placeholder}</option>
+        <option value="">選択してください</option>
         {options.map((option) => (
           <option key={option.value} value={option.value}>
             {option.label}

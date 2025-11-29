@@ -6,31 +6,73 @@ import TextAreaField from '@/components/molecules/TextAreaField'
 import SelectField from '@/components/molecules/SelectField'
 import RadioField from '@/components/molecules/RadioField'
 import AddFieldButtons from '@/components/molecules/AddFieldButtons'
+import FieldEditor from '@/components/molecules/FieldEditor'
 
 interface DynamicFieldGroupProps {
   fields: DynamicField[]
   onChange: (id: string, value: string) => void
   onAdd: (field: DynamicField) => void
   onRemove: (id: string) => void
+  onUpdateField: (id: string, updates: Partial<DynamicField>) => void
 }
 
-export default function DynamicFieldGroup({ fields, onChange, onAdd, onRemove }: DynamicFieldGroupProps) {
+export default function DynamicFieldGroup({ fields, onChange, onAdd, onRemove, onUpdateField }: DynamicFieldGroupProps) {
   const generateId = () => {
     return `field_${Math.random().toString(36).substring(2, 15)}`
   }
 
+
+
   const handleAddField = (type: DynamicFieldType) => {
-    const newField: DynamicField = {
-      id: generateId(),
-      type,
-      label: type === 'text' ? 'テキスト' : type === 'textarea' ? 'テキストエリア' : type === 'select' ? 'セレクト' : 'ラジオ',
-      value: '',
-      required: false,
-      options: type === 'select' || type === 'radio' ? [
-        { label: '選択肢1', value: 'option1' },
-        { label: '選択肢2', value: 'option2' }
-      ] : undefined
+    let newField: DynamicField
+    
+    switch (type) {
+      case 'text':
+        newField = {
+          id: generateId(),
+          type: 'text',
+          title: '',
+          value: '',
+          required: false
+        }
+        break
+      case 'textarea':
+        newField = {
+          id: generateId(),
+          type: 'textarea',
+          title: '',
+          value: '',
+          required: false
+        }
+        break
+      case 'select':
+        newField = {
+          id: generateId(),
+          type: 'select',
+          title: '',
+          value: '',
+          required: false,
+          options: [
+            { label: '選択肢1', value: 'option1' },
+            { label: '選択肢2', value: 'option2' }
+          ]
+        }
+        break
+      case 'radio':
+        newField = {
+          id: generateId(),
+          type: 'radio',
+          title: '',
+          value: '',
+          required: false,
+          options: [
+            { label: '選択肢1', value: 'option1' },
+            { label: '選択肢2', value: 'option2' }
+          ]
+        }
+        break
     }
+    
     onAdd(newField)
   }
 
@@ -61,56 +103,64 @@ export default function DynamicFieldGroup({ fields, onChange, onAdd, onRemove }:
               <button
                 type="button"
                 onClick={() => onRemove(field.id)}
-                className="absolute top-2 right-2 p-1.5 text-red-600 hover:bg-red-100 rounded-md transition-colors"
+                className="absolute top-4 right-4 p-1.5 text-red-600 hover:bg-red-100 rounded-md transition-colors z-10"
                 title="削除"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                 </svg>
               </button>
+              
+              {/* フィールド設定エディター */}
+              <FieldEditor 
+                field={field} 
+                onUpdate={(updates) => onUpdateField(field.id, updates)}
+              />
+              
+              {/* フィールドプレビュー */}
               {(() => {
                 switch (field.type) {
                   case 'text':
                     return (
                       <TextField
                         id={field.id}
-                        label={field.label}
+                        label=""
                         value={field.value}
                         onChange={(value) => onChange(field.id, value)}
-                        required={field.required}
+                        required={false}
                       />
                     )
                   case 'textarea':
                     return (
                       <TextAreaField
                         id={field.id}
-                        label={field.label}
+                        label=""
                         value={field.value}
                         onChange={(value) => onChange(field.id, value)}
-                        required={field.required}
+                        required={false}
                       />
                     )
                   case 'select':
                     return (
                       <SelectField
                         id={field.id}
-                        label={field.label}
+                        label=""
                         value={field.value}
                         onChange={(value) => onChange(field.id, value)}
-                        options={field.options || []}
-                        required={field.required}
+                        options={field.options}
+                        required={false}
                       />
                     )
                   case 'radio':
                     return (
                       <RadioField
                         id={field.id}
-                        label={field.label}
+                        label=""
                         name={field.id}
                         value={field.value}
                         onChange={(value) => onChange(field.id, value)}
-                        options={field.options || []}
-                        required={field.required}
+                        options={field.options}
+                        required={false}
                       />
                     )
                   default:

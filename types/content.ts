@@ -7,14 +7,42 @@ export interface DynamicFieldOption {
   value: string
 }
 
-export interface DynamicField {
+// 共通のフィールドプロパティ
+interface BaseDynamicField {
   id: string
-  type: DynamicFieldType
-  label: string
+  title: string
   value: string
-  options?: DynamicFieldOption[] // selectとradio用
   required?: boolean
 }
+
+// テキストフィールド
+export interface TextDynamicField extends BaseDynamicField {
+  type: 'text'
+}
+
+// テキストエリアフィールド
+export interface TextAreaDynamicField extends BaseDynamicField {
+  type: 'textarea'
+}
+
+// セレクトボックスフィールド
+export interface SelectDynamicField extends BaseDynamicField {
+  type: 'select'
+  options: DynamicFieldOption[]
+}
+
+// ラジオボタンフィールド
+export interface RadioDynamicField extends BaseDynamicField {
+  type: 'radio'
+  options: DynamicFieldOption[]
+}
+
+// ユニオン型でまとめる
+export type DynamicField = 
+  | TextDynamicField 
+  | TextAreaDynamicField 
+  | SelectDynamicField 
+  | RadioDynamicField
 
 export interface Content {
   id: string

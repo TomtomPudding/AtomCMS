@@ -9,7 +9,6 @@ interface TextFieldProps {
   value: string
   onChange: (value: string) => void
   required?: boolean
-  placeholder?: string
   error?: boolean
   errorMessage?: string
 }
@@ -20,7 +19,6 @@ export default function TextField({
   value,
   onChange,
   required = false,
-  placeholder,
   error = false,
   errorMessage
 }: TextFieldProps) {
@@ -35,7 +33,7 @@ export default function TextField({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         required={required}
-        placeholder={placeholder || `${label}を入力してください`}
+        placeholder={label || "テキストを入力"}
         error={error}
       />
       {error && errorMessage && (

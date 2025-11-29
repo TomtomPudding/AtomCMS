@@ -9,7 +9,6 @@ interface TextAreaFieldProps {
   value: string
   onChange: (value: string) => void
   required?: boolean
-  placeholder?: string
   rows?: number
   error?: boolean
   errorMessage?: string
@@ -21,7 +20,6 @@ export default function TextAreaField({
   value,
   onChange,
   required = false,
-  placeholder,
   rows = 5,
   error = false,
   errorMessage
@@ -36,7 +34,7 @@ export default function TextAreaField({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         required={required}
-        placeholder={placeholder || `${label}を入力してください`}
+        placeholder={label || "テキストを入力"}
         rows={rows}
         error={error}
       />

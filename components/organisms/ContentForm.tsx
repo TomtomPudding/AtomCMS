@@ -36,6 +36,14 @@ export default function ContentForm({ initialData, onSubmit, submitLabel }: Cont
     setDynamicFields((prev) => prev.filter((field) => field.id !== id))
   }
 
+  const handleUpdateField = (id: string, updates: Partial<DynamicField>) => {
+    setDynamicFields((prev) =>
+      prev.map((field) =>
+        field.id === id ? { ...field, ...updates } as DynamicField : field
+      )
+    )
+  }
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     onSubmit({ title, body, dynamicFields })
@@ -64,6 +72,7 @@ export default function ContentForm({ initialData, onSubmit, submitLabel }: Cont
           onChange={handleDynamicFieldChange}
           onAdd={handleAddField}
           onRemove={handleRemoveField}
+          onUpdateField={handleUpdateField}
         />
       </div>
 

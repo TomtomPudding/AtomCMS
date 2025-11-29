@@ -15,7 +15,7 @@ export default function TextField({ field, onChange }: TextFieldProps) {
   return (
     <div className="mb-4">
       <label className="block text-sm font-medium text-gray-700 mb-2">
-        {field.label}
+        {field.title}
         {field.required && <span className="text-red-500 ml-1">*</span>}
       </label>
       <input
@@ -24,7 +24,7 @@ export default function TextField({ field, onChange }: TextFieldProps) {
         onChange={handleChange}
         required={field.required}
         className="w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-        placeholder={`${field.label}を入力してください`}
+        placeholder="値を入力してください"
       />
     </div>
   )
